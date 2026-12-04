@@ -1,0 +1,25 @@
+name: Cenacolo check
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      debug:
+        description: "Прислать скриншот (тест)"
+        default: "true"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright requests && python -m playwright install --with-deps chromium
+      - run: python check.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          DEBUG: ${{ github.event.inputs.debug || 'false' }}
