@@ -21,4 +21,4 @@ jobs:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           EVENT: ${{ github.event_name }}
           LATEST: "16:30"
-          CHECK_URL: "ВСТАВЬ"
+          CHECK_URL: "https://cenacolovinciano.vivaticket.it/en/event/cenacolo-vinciano-domeniche-gratuite/270553?idt=2547"
