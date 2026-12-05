@@ -113,7 +113,7 @@ def main():
             now = datetime.now(ROME).strftime("%H:%M")
             print(f"{now} состояние={state} слотов={len(slots)} свободно={free}")
 
-            if state == "ok" and slots and len(free) == len(slots):
+            if state == "ok" and len(slots) >= 5 and len(free) == len(slots):
                 state = "unsure"
 
             if first and MANUAL:
