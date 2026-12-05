@@ -1,18 +1,15 @@
 name: Cenacolo check
-
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
-    inputs:
-      debug:
-        description: "Прислать скриншот (тест)"
-        default: "true"
-
+concurrency:
+  group: cenacolo
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,4 +19,6 @@ jobs:
       - run: python check.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
-          DEBUG: ${{ github.event.inputs.debug || 'false' }}
+          EVENT: ${{ github.event_name }}
+          LATEST: "16:30"
+          CHECK_URL: "ВСТАВЬ"
